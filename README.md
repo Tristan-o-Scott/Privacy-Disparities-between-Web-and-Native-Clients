@@ -313,3 +313,46 @@ chmod +x ech_scan.sh
 ./ech_scan.sh
 ```
 and this writes `results/ech_capable.csv` to see which ECH connections were real.
+
+The results now can be computed with:
+```bash
+python3 results.py
+```
+Where metrics are computed by:
+- Having the runs grouped by label
+- The web runs have Chrome's background traffic removed (from the Chrome-only baselines)
+- The values are averaged across two runs
+- TLS libraries are classified per handshake (Chrome is the same fingerprint seen in the web run, embedded Chromium is a different fingerprint but with the same ECH extension from Chromium, and non-Chromium is neither).
+
+And `results.py` writes to `analysis/` the following metrics, tables, and figures:
+
+| Output | Contents |
+| --- | --- |
+| `results/per_run_metrics.csv` | Every metric for every run (one row per run and observer) |
+| `results/exposed_names.md` | The names each run exposed (per observer) |
+| `tables/table1_by_client.csv` | What the local-network observer sees (per client and environment) with the DNS path, plaintext DNS names, hostnames in TLS, ECH-key lookups, real ECH, QUIC share, plain HTTP, raw-IP UDP, local broadcasts, and idle handshakes included |
+| `tables/table2_web_vs_native.csv` | Web vs. native client of each service with the names exposed, plaintext DNS queries, and DNS path included |
+| `tables/table3_ech.csv` | ECH use rate: connections that could use ECH vs. those that actually did |
+| `tables/table4_vpn.csv` | Who can read the names with and without the VPN, plaintext DNS to the VPN resolver, leaks outside the tunnel |
+| `figures/fig1_local_observer_exposure.png` | Heatmap of names a local-network observer reads from DNS and from TLS handshakes (per client and environment) |
+| `figures/fig2_native_tls_stacks.png` | For each native app, the share of handshakes made by which kind of TLS library (Chrome, embedded Chromium, Non-Chromium) |
+| `figures/fig3_vpn_visibility.png` | Names readable by the local network with and without the VPN |
+
+---
+
+The tables are written as `.csv` files into `analysis/tables` with the following metrics:
+ 
+| Metric used in study | Column in `per_run_metrics.csv` |
+| --- | --- |
+| Plaintext DNS queries / names | `dns_queries` / `dns_names` |
+| DNS path | `resolver_path` |
+| ECH-key lookups | `https_rr` |
+| Hostnames in handshakes | `sni_names` |
+| Real ECH use rate | `real_ech` / `ech_rate` |
+| Names exposed (in DNS + handshakes) | `exposed_names` |
+| Raw-IP UDP destinations / local broadcasts | `media_udp_dsts` / `lan_broadcast_dsts` |
+| Plain HTTP requests | `plain_http` |
+| Tunnel leaks | `vpn_leaks` |
+| Background activity (handshakes while idle) | `idle_handshakes` |
+ 
+ 
