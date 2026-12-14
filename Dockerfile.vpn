@@ -1,0 +1,8 @@
+# Adds WireGuard tools for VPN environment (on top of the signed-in image)
+
+FROM netpriv:loggedin
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends wireguard-tools iptables \
+    && rm -rf /var/lib/apt/lists/*
+COPY vpn-up.sh /usr/local/bin/vpn-up
+RUN chmod +x /usr/local/bin/vpn-up
