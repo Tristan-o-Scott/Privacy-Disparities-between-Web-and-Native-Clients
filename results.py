@@ -314,12 +314,6 @@ def fig_exposure_heatmap(df, out):
             sp.set_visible(False)
 
     n_runs = sorted(set(local.groupby(["service", "client", "env"]).size()))
-    runs_txt = (f"Each cell is the mean of {n_runs[0]} runs. " if len(n_runs) == 1 and n_runs[0] > 1
-                else "Each cell is the mean of a condition's runs. ")
-    fig.text(0.01, -0.01, runs_txt
-             + "Web rows exclude names Chrome contacts on its own (from chromeidle baseline). "
-             + ("E3 counts are outside the VPN tunnel. " if "E3" in envs else ""),
-             fontsize=7.5, color=INK2)
     fig.tight_layout()
     save(fig, out, "fig1_local_observer_exposure")
 
@@ -395,8 +389,6 @@ def fig_tls_stacks(df, hel, out):
     fig.legend(*zip(*hl), ncol=3, loc="lower left", bbox_to_anchor=(0.01, -0.02),
                frameon=False, fontsize=8, handlelength=1.2)
     
-    note = ("No native handshake matched Chrome 158's own stack. " if shares[:, 0].sum() == 0 else "")
-    fig.text(0.01, -0.07, note + "n = handshakes across all runs.", fontsize=7.5, color=INK2)
     
     fig.tight_layout(rect=(0, 0.06, 1, 1))
 
@@ -441,7 +433,7 @@ def fig_vpn_trust(df, out):
     for sp in ax.spines.values():
         sp.set_visible(False)
 
-    ax.set_xlabel("Distinct names readable (DNS + TLS), mean per run")
+    ax.set_xlabel("Distinct names that are readable (DNS + TLS)")
     fig.legend(*ax.get_legend_handles_labels(), ncol=3, loc="lower left", bbox_to_anchor=(0.01, -0.01),
                frameon=False, fontsize=8, handletextpad=0.3)
     fig.tight_layout(rect=(0, 0.06, 1, 1))

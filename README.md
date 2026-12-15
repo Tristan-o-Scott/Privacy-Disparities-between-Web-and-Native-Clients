@@ -21,7 +21,7 @@ The versions of the services tested at the time of the experiments were:
 | Discord | 1.0.171 |
 | Slack | 4.53.292 |
 | Spotify | 1.3.4.258 |
-| Steam (launcher) | 1.0.0.87 |
+| Steam | 1.0.0.87 |
 | Zoom | 7.2.5.6661 |
 ---
 
@@ -354,5 +354,4 @@ The tables are written as `.csv` files into `analysis/tables` with the following
 | Plain HTTP requests | `plain_http` |
 | Tunnel leaks | `vpn_leaks` |
 | Background activity (handshakes while idle) | `idle_handshakes` |
- 
  
