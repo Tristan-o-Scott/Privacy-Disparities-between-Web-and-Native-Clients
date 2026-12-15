@@ -1,5 +1,5 @@
 # Experiment Notes and Artifacts
-This repository contains the testbed and python analysis scripts for the final Computer Networks final project. No real traffic data is included in this repo, including packet captures, TLS key logs, results, app installers or VPN configs for privacy reasons, as real, signed-in accounts were used and the captures could reveal the experimental network. This testbed was designed so that anyone should be able to generate equivalent data following the steps outline.
+This repository contains the testbed and python analysis scripts used in the final project. No real traffic data is included in this repo, including packet captures, TLS key logs, results, app installers or VPN configs for privacy reasons, as real, signed-in accounts were used and the captures could reveal the experimental network. This testbed was designed so that anyone should be able to generate equivalent data following the steps outline.
 
 The following Docker testbed environments were used within this experiment:
 
@@ -44,6 +44,7 @@ This table outlines what experimental files are included in the repo:
 | `session.sh` | Runs one scripted session end-to-end and saves all its files during the capture. |
 | `analyze.py` | Reads the captures and writes CSV summaries. |
 | `ech_scan.sh` | Checks post-capture which observed hostnames publish ECH keys in DNS. |
+| `results.py` | Turn CSV outputs into metrics, tables, and figures. |
 
 
 ## Requirements
